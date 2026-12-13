@@ -180,6 +180,8 @@
       padding: 0.75rem;
       z-index: 80;
       display: none;
+      overflow: hidden;
+      touch-action: pan-y;
     }
 
     .calendar-popover.is-open {
@@ -263,6 +265,37 @@
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 0.22rem;
+      will-change: transform, opacity;
+    }
+
+    @keyframes cal-slide-from-right {
+      from {
+        opacity: 0.25;
+        transform: translateX(34px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes cal-slide-from-left {
+      from {
+        opacity: 0.25;
+        transform: translateX(-34px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .calendar-grid.anim-next {
+      animation: cal-slide-from-right 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .calendar-grid.anim-prev {
+      animation: cal-slide-from-left 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .calendar-day-btn {
@@ -596,7 +629,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .whatsapp-btn {
+      .whatsapp-btn,
+      .calendar-grid.anim-next,
+      .calendar-grid.anim-prev {
         animation: none;
       }
     }
@@ -786,6 +821,54 @@
       display: block;
       font-size: 1rem;
       margin-bottom: 0.3rem;
+    }
+
+    .status-box.is-network-error {
+      border-color: #fde68a;
+      background: #fffbeb;
+    }
+
+    .status-actions {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .retry-btn {
+      font-family: var(--font-sans);
+      background: var(--primary);
+      color: var(--surface);
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 1.15rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.18);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .retry-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .retry-btn:active {
+      transform: scale(0.97);
+    }
+
+    .retry-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .retry-subtext {
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
     /* Cozy Scroll-to-Bottom Floating Button */
@@ -1059,6 +1142,7 @@
     const MIN_FONT_SCALE = 0.5;
     const MAX_FONT_SCALE = 5;
     const FONT_STEP = 0.05;
+    const AUTO_RETRY_INTERVAL_MS = 5000;
 
     const AVAILABLE_DATES = new Set(
       Array.isArray(window.PRAYER_MANIFEST) ? window.PRAYER_MANIFEST : []
@@ -1068,6 +1152,8 @@
     let activeScriptEl = null;
     let currentFontScale = 1;
     let toastTimer = null;
+    let retryTimer = null;
+    let activeLoadToken = 0;
 
     function getTodayIso() {
       const now = new Date();
@@ -1081,6 +1167,13 @@
     let calViewYear = initialParsed ? initialParsed.year : new Date().getFullYear();
     let calViewMonth = initialParsed ? initialParsed.monthIndex : new Date().getMonth();
     let isCalendarOpen = false;
+
+    function clearAutoRetry() {
+      if (retryTimer) {
+        clearTimeout(retryTimer);
+        retryTimer = null;
+      }
+    }
 
     function savePreference(key, value) {
       try {
@@ -1243,11 +1336,29 @@
       }
     }
 
-    function renderCalendarGrid() {
+    function stepCalendarMonth(deltaMonths) {
+      calViewMonth += deltaMonths;
+      if (calViewMonth < 0) {
+        calViewMonth = 11;
+        calViewYear -= 1;
+      } else if (calViewMonth > 11) {
+        calViewMonth = 0;
+        calViewYear += 1;
+      }
+      renderCalendarGrid(deltaMonths > 0 ? 'next' : 'prev');
+    }
+
+    function renderCalendarGrid(slideDirection = null) {
       const gridEl = document.getElementById('calendarGrid');
       if (!gridEl) return;
 
       populatePeriodSelects();
+
+      if (slideDirection) {
+        gridEl.classList.remove('anim-next', 'anim-prev');
+        void gridEl.offsetWidth;
+        gridEl.classList.add(slideDirection === 'next' ? 'anim-next' : 'anim-prev');
+      }
 
       const firstDayOfMonth = new Date(Date.UTC(calViewYear, calViewMonth, 1)).getUTCDay();
       const daysInMonth = new Date(Date.UTC(calViewYear, calViewMonth + 1, 0)).getUTCDate();
@@ -1296,6 +1407,44 @@
       });
     }
 
+    function attachCalendarSwipe() {
+      const popover = document.getElementById('calendarPopover');
+      if (!popover) return;
+
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+      const SWIPE_THRESHOLD = 42;
+
+      popover.addEventListener('touchstart', (e) => {
+        if (!isCalendarOpen || e.touches.length !== 1) return;
+        const tag = e.target && e.target.tagName;
+        if (tag === 'SELECT' || tag === 'OPTION') {
+          tracking = false;
+          return;
+        }
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+
+      popover.addEventListener('touchend', (e) => {
+        if (!tracking || !isCalendarOpen || e.changedTouches.length !== 1) return;
+        tracking = false;
+
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+
+        if (Math.abs(dx) >= SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          stepCalendarMonth(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
+      popover.addEventListener('touchcancel', () => {
+        tracking = false;
+      }, { passive: true });
+    }
+
     function injectScript(src, globalName) {
       return new Promise((resolve, reject) => {
         if (activeScriptEl) {
@@ -1313,12 +1462,22 @@
           if (window[globalName]) {
             resolve(window[globalName]);
           } else {
-            reject(new Error(`${globalName} not found in ${src}`));
+            const err = new Error(`${globalName} not found in ${src}`);
+            err.code = 'MISSING_DATA';
+            reject(err);
           }
         };
 
         script.onerror = () => {
-          reject(new Error(`Failed to load ${src}`));
+          if (script.parentNode) {
+            script.remove();
+          }
+          if (activeScriptEl === script) {
+            activeScriptEl = null;
+          }
+          const err = new Error(`Failed to load ${src}`);
+          err.code = 'SCRIPT_LOAD_ERROR';
+          reject(err);
         };
 
         activeScriptEl = script;
@@ -1346,6 +1505,7 @@
         'HOLY GHOST',
         'JEHOVAH',
         'HOLINESS',
+        'HOLY',
         'THE FATHER OF SPIRITS',
         'THE FATHER',
         'FATHER',
@@ -1403,13 +1563,7 @@
       currentDayData = data;
 
       if (!data) {
-        app.innerHTML = `
-          <div class="status-box">
-            <strong>Prayer for ${dateMeta.label} not uploaded yet</strong>
-            Please select another date from the calendar or use the arrow buttons above.
-          </div>
-        `;
-        updateScrollBottomVisibility();
+        renderNotUploadedStatus(dateMeta);
         return;
       }
 
@@ -1462,6 +1616,57 @@
       `;
 
       updateScrollBottomVisibility();
+    }
+
+    function renderNotUploadedStatus(dateMeta) {
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        <div class="status-box">
+          <strong>Prayer for ${dateMeta.label} not uploaded yet</strong>
+          Please select another date from the calendar or use the arrow buttons above.
+        </div>
+      `;
+      updateScrollBottomVisibility();
+    }
+
+    function renderNetworkErrorStatus(dateMeta, loadToken) {
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        <div class="status-box is-network-error">
+          <strong>No internet or unstable network</strong>
+          Could not load the prayer guide for ${dateMeta.label}. Please check your connection and try again.
+          <div class="status-actions">
+            <button type="button" class="retry-btn" id="manualRetryBtn">
+              &#8635; Retry Now
+            </button>
+            <span class="retry-subtext">Retrying automatically every 5 seconds&hellip;</span>
+          </div>
+        </div>
+      `;
+
+      const retryBtn = document.getElementById('manualRetryBtn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => {
+          if (loadToken !== activeLoadToken) return;
+          retryBtn.disabled = true;
+          retryBtn.textContent = 'Retrying...';
+          loadDayByIso(dateMeta.iso, { isRetry: true });
+        });
+      }
+
+      updateScrollBottomVisibility();
+    }
+
+    function scheduleAutoRetry(isoStr, loadToken) {
+      clearAutoRetry();
+      retryTimer = setTimeout(() => {
+        if (loadToken !== activeLoadToken) return;
+        if (document.hidden) {
+          scheduleAutoRetry(isoStr, loadToken);
+          return;
+        }
+        loadDayByIso(isoStr, { isRetry: true });
+      }, AUTO_RETRY_INTERVAL_MS);
     }
 
     function showCopyToast(message = 'Prayers copied to clipboard') {
@@ -1628,9 +1833,14 @@
       loadDayByIso(shiftIsoDate(selectedIsoDate || DEFAULT_DATE_ISO, deltaDays));
     }
 
-    async function loadDayByIso(isoStr) {
+    async function loadDayByIso(isoStr, options = {}) {
+      const { isRetry = false } = options;
       const app = document.getElementById('app');
       const dateMeta = parseIsoDate(isoStr);
+
+      clearAutoRetry();
+      activeLoadToken += 1;
+      const loadToken = activeLoadToken;
 
       if (!dateMeta) {
         app.innerHTML = `
@@ -1642,23 +1852,26 @@
         return;
       }
 
-      saveLastDate(dateMeta.iso);
-      setSelectedDateUI(dateMeta.iso);
-      currentDayData = null;
+      if (!isRetry) {
+        saveLastDate(dateMeta.iso);
+        setSelectedDateUI(dateMeta.iso);
+        currentDayData = null;
 
-      app.innerHTML = `
-        <div class="status-box">
-          Loading prayers for <strong>${dateMeta.label}</strong>...
-        </div>
-      `;
-
-      updateScrollBottomVisibility();
+        app.innerHTML = `
+          <div class="status-box">
+            Loading prayers for <strong>${dateMeta.label}</strong>...
+          </div>
+        `;
+        updateScrollBottomVisibility();
+      }
 
       try {
         const dayData = await injectScript(
           dateMeta.scriptPath,
           'PRAYER_DAY'
         );
+
+        if (loadToken !== activeLoadToken) return;
 
         if (Array.isArray(dayData.prayers)) {
           dayData.prayers.forEach((prayer, index) => {
@@ -1669,13 +1882,18 @@
         renderDay(dayData, dateMeta);
 
       } catch (err) {
-        app.innerHTML = `
-          <div class="status-box">
-            <strong>Prayer for ${dateMeta.label} not uploaded yet</strong>
-            Please select another date from the calendar or use the arrow buttons above.
-          </div>
-        `;
-        updateScrollBottomVisibility();
+        if (loadToken !== activeLoadToken) return;
+
+        const isOfflineOrUnstable =
+          navigator.onLine === false ||
+          (err && err.code === 'SCRIPT_LOAD_ERROR' && AVAILABLE_DATES.has(dateMeta.iso));
+
+        if (isOfflineOrUnstable) {
+          renderNetworkErrorStatus(dateMeta, loadToken);
+          scheduleAutoRetry(dateMeta.iso, loadToken);
+        } else {
+          renderNotUploadedStatus(dateMeta);
+        }
         console.error(err);
       }
     }
@@ -1730,23 +1948,15 @@
 
       calPrevMonthBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        calViewMonth -= 1;
-        if (calViewMonth < 0) {
-          calViewMonth = 11;
-          calViewYear -= 1;
-        }
-        renderCalendarGrid();
+        stepCalendarMonth(-1);
       });
 
       calNextMonthBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        calViewMonth += 1;
-        if (calViewMonth > 11) {
-          calViewMonth = 0;
-          calViewYear += 1;
-        }
-        renderCalendarGrid();
+        stepCalendarMonth(1);
       });
+
+      attachCalendarSwipe();
 
       calTodayBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1763,6 +1973,18 @@
 
       prevBtn.addEventListener('click', () => stepDay(-1));
       nextBtn.addEventListener('click', () => stepDay(1));
+
+      window.addEventListener('online', () => {
+        if (retryTimer && selectedIsoDate) {
+          loadDayByIso(selectedIsoDate, { isRetry: true });
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && retryTimer && selectedIsoDate) {
+          loadDayByIso(selectedIsoDate, { isRetry: true });
+        }
+      });
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && isCalendarOpen) {
