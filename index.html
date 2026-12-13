@@ -1,162 +1,1811 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>REVIVAL HUB MINISTRY MIDNIGHT PRAYER</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Walk on the Altar | Night Prayers</title>
+
+  <!-- Google Font with System Fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Generated Date Manifest -->
+  <script src="manifest.js"></script>
+
   <style>
-    body {
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --primary-btn: rgb(27 52 124);
+      --primary-light: #eff6ff;
+      --accent: #b45309;
+      --scripture-bg: #f5f9ff;
+      --scripture-border: #1d5283;
+      --scripture-text: #172656;
+      --border: #e2e8f0;
+      --badge-border: #bfdbfe;
+      --hover-border: #93c5fd;
+      --whatsapp-text: var(--primary);
+      --whatsapp-icon: #15803d;
+      --whatsapp-border: #93c5fd;
+      --whatsapp-glow: rgba(30, 58, 138, 0.16);
+      --whatsapp-glow-strong: rgba(30, 58, 138, 0.30);
+      --success-bg: #15803d;
+      --success-border: #86efac;
+      --toast-bg: rgba(15, 23, 42, 0.92);
+      --radius: 10px;
+      --shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --font-scale: 1;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+                  Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      height: 100vh;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 4.5rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navigation */
+    .top-bar {
+      background: var(--primary);
+      color: var(--surface);
+      padding: 0.7rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .top-bar-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .brand {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-logo {
+      width: 3rem;
+      height: 3rem;
+      object-fit: contain;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .date-selector-wrap,
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .date-picker-anchor {
+      position: relative;
+      flex: 1;
+    }
+
+    .controls-divider {
+      width: 1px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.28);
+      margin: 0 0.25rem;
+      flex-shrink: 0;
+    }
+
+    .date-trigger-btn {
+      width: 100%;
+      min-width: 148px;
+      font-family: var(--font-sans);
+      padding: 0.35rem 0.65rem;
+      border-radius: 7px;
+      border: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--surface);
+      cursor: pointer;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .date-trigger-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .date-trigger-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* Custom Calendar Popover */
+    .calendar-popover {
+      position: absolute;
+      top: calc(100% + 0.45rem);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 304px;
+      max-width: calc(100vw - 1.25rem);
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+      padding: 0.75rem;
+      z-index: 80;
+      display: none;
+    }
+
+    .calendar-popover.is-open {
+      display: block;
+    }
+
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .calendar-period-selects {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      flex: 1;
+    }
+
+    .calendar-period-select {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.24rem 0.38rem;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .calendar-period-select:hover,
+    .calendar-period-select:focus-visible {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    .calendar-nav-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .calendar-nav-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--hover-border);
+    }
+
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.2rem;
+      margin-bottom: 0.25rem;
+      text-align: center;
+    }
+
+    .calendar-weekday {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 0.2rem 0;
+      text-transform: uppercase;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.22rem;
+    }
+
+    .calendar-day-btn {
+      position: relative;
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: var(--surface);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .calendar-day-btn.is-empty {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Available uploaded prayer dates */
+    .calendar-day-btn.is-available {
+      color: var(--text-main);
+      font-weight: 700;
+      background: var(--primary-light);
+      border-color: var(--badge-border);
+    }
+
+    .calendar-day-btn.is-available::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .calendar-day-btn.is-available:hover {
+      background: #dbeafe;
+      border-color: var(--primary);
+    }
+
+    /* Unavailable dates: greyed out, still clickable */
+    .calendar-day-btn.is-unavailable {
+      color: #94a3b8;
+      font-weight: 400;
+      background: #f1f5f9;
+      opacity: 0.68;
+    }
+
+    .calendar-day-btn.is-unavailable:hover {
+      background: #e2e8f0;
+      color: #64748b;
+      opacity: 0.9;
+    }
+
+    /* Selected active date */
+    .calendar-day-btn.is-selected {
+      background: var(--primary) !important;
+      color: var(--surface) !important;
+      border-color: var(--primary-dark) !important;
+      font-weight: 800 !important;
+      opacity: 1 !important;
+    }
+
+    .calendar-day-btn.is-selected::after {
+      background: var(--surface);
+    }
+
+    .calendar-footer {
+      margin-top: 0.6rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .calendar-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .calendar-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .legend-dot.avail {
+      background: var(--primary);
+    }
+
+    .legend-dot.unavail {
+      background: #cbd5e1;
+    }
+
+    .calendar-today-btn {
+      border: 1px solid var(--badge-border);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .calendar-today-btn:hover {
+      background: #dbeafe;
+    }
+
+    .nav-step-btn,
+    .font-btn,
+    .top-share-btn {
+      font-family: var(--font-sans);
+      background: var(--primary-btn);
+      color: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.32rem 0.6rem;
+      min-height: 36px;
+      min-width: 36px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-step-btn:hover,
+    .font-btn:hover,
+    .top-share-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .nav-step-btn:active,
+    .font-btn:active,
+    .top-share-btn:active {
+      transform: scale(0.97);
+    }
+
+    .top-share-btn.is-copied {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .nav-arrow-icon,
+    .share-icon {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2.4;
+      display: block;
+    }
+
+    .nav-arrow-icon {
+      stroke-width: 4;
+    }
+
+    .font-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.85;
+      min-width: 2.6rem;
+      text-align: center;
+    }
+
+    /* Gentle Clipboard Notification Toast */
+    .copy-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.25rem;
+      transform: translate(-50%, 10px);
+      z-index: 60;
+      background: var(--toast-bg);
+      color: var(--surface);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .copy-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 1.25rem auto 0;
+      padding: 0 1rem;
+    }
+
+    /* Hero Header Card */
+    .header-card {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: var(--surface);
+      padding: 1.5rem 1.5rem;
+      border-radius: var(--radius);
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .header-date {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.22rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    .header-title {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1.6rem;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.25rem;
+    }
+
+    .header-subtitle {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    /* Cozy WhatsApp Community Callout Button */
+    @keyframes whatsapp-soft-glow {
+      0%, 100% {
+        box-shadow: var(--shadow), 0 0 0 0 var(--whatsapp-glow), 0 0 10px var(--whatsapp-glow);
+      }
+      50% {
+        box-shadow: var(--shadow), 0 0 0 5px rgba(30, 58, 138, 0), 0 0 18px var(--whatsapp-glow-strong);
+      }
+    }
+
+    .whatsapp-cta-wrap {
       display: flex;
       justify-content: center;
-      align-items: center;
-      color: #ffffff;
-      overflow: hidden;
-
-      /* Dark gradient background with animation */
-      background: linear-gradient(135deg, #000000, #0a0a0a, #1a1a1a, #000000);
-      background-size: 400% 400%;
-      animation: lightning 30s ease-in-out infinite;
+      margin-bottom: 1.15rem;
     }
 
-    @keyframes lightning {
-      0%, 90%, 100% { background-position: 0% 50%; filter: brightness(1); }
-      40% { background-position: 100% 50%; filter: brightness(1); }
-      50% { filter: brightness(1); } /* Flash effect */
-      60% { filter: brightness(1); }
-    }
-
-    .container {
-      text-align: center;
-      padding: 25px 30px 0;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.55);
-      /* box-shadow: 0 0 20px #340417; */
-      max-width: 320px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      border: solid;
-      border-color: #2c060c5e;
-    }
-
-    h1 {
-      font-size: 1.6rem;
-      margin: 0 0 10px 0;
-      color: #ff4d4d;
-      text-transform: uppercase;
-      line-height: 1.4;
-      text-shadow: 0 0 10px rgba(255, 77, 77, 0.6);
-    }
-
-    p {
-      font-size: 1rem;
-      margin: 10px 0 15px 0;
-      color: #ff4d4d;
-      font-weight: bold;
-    }
-
-    .button-group {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 15px;
-    }
-
-    a {
-      text-decoration: none;
-      width: 100%;
-    }
-
-    a:hover {
-      text-decoration: none;
-    }
-    
-    .btn {
-      width: 100%;
-      padding: 12px;
-      font-size: 1rem;
-      font-weight: bolder;
-      border-radius: 8px;
-      border-width: 0px;
-      background: linear-gradient(180deg, #ff6a00, #ee0979);
-      color: white;
-      transition: all 0.3s ease;
-      cursor: pointer;
-      /* box-shadow: 0 3px 10px rgba(255, 100, 0, 0.4); */
-      display: block;
-      text-decoration: none;
-    }
-
-    .btn:hover {
-      transform: translateY(-5px) /*scale(1.02) */;
-      /* box-shadow: 0 5px 15px rgba(255, 80, 50, 0.6); */
-      text-decoration: none;
-    }
-    
-     .whatsapp-btn:hover {
-      	transform: translateY(-5px);
-      	/* box-shadow: 0 5px 15px rgba(255, 80, 50, 0.6); */
-    }
-
-    .emoji {
-      font-size: 22px;
-      margin-top: 5px;
-      margin-bottom: 5px;
-    }
-
-    /* WhatsApp Button - bottom appendage inside the container */
     .whatsapp-btn {
-      width: 100%;
-      padding: 14px;
-	  margin-bottom: 30px;
-      border: none;
-      background: linear-gradient(180deg, #ee0979, #ff6a00);
-      color: white;
+      width: fit-content;
+      padding: 0.65rem 1.1rem;
       font-size: 1rem;
-      font-weight: bold;
-      border-radius: 12px 12px 12px 12px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      /* box-shadow: 0 -3px 10px rgba(255, 100, 0, 0.3); */
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      background: white;
+      color: var(--whatsapp-text);
+      border: 1.5px solid var(--whatsapp-border);
+      border-radius: 30px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      animation: whatsapp-soft-glow 2.8s ease-in-out infinite;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
     }
 
-    .titleheading {
-    font-weight: bold;
+    .whatsapp-btn:hover,
+    .whatsapp-btn:focus-visible {
+      animation: none;
+      background: var(--surface);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.14), 0 0 16px var(--whatsapp-glow-strong);
     }
-    
-    .normaltext{
-    color: #a64141;
+
+    .whatsapp-btn:active {
+      transform: scale(0.98);
     }
-/* */
+
+    .whatsapp-icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 30px;
+      border-radius: 999px;
+      color: var(--whatsapp-icon);
+      flex-shrink: 0;
+    }
+
+    .whatsapp-icon {
+      width: 50px;
+      height: 50px;
+      display: block;
+    }
+
+    .whatsapp-arrow {
+      opacity: 0.7;
+      transition: transform 0.18s ease;
+      display: none;
+    }
+
+    .whatsapp-btn:hover .whatsapp-arrow {
+      transform: translateX(2px);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .whatsapp-btn {
+        animation: none;
+      }
+    }
+
+    /* Prayer Cards - Tighter, Cleaner Spacing */
+    .prayer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .prayer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.05rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .prayer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .prayer-badge {
+      display: inline-flex;
+      align-items: center;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12.5px;
+      line-height: 1.2;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--badge-border);
+      border-bottom-left-radius: 0;
+      border-top-left-radius: 0;
+    }
+
+    /* Fixed-size Copy Button (unaffected by font scale) */
+    .copy-btn {
+      flex-shrink: 0;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.2;
+      font-weight: 100;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--bg);
+      color: var(--text-main);
+      border-color: var(--text-muted);
+    }
+
+    .prayer-text {
+      font-family: var(--font-sans);
+      font-size: calc(1.02rem * var(--font-scale));
+      line-height: 1.58;
+      color: var(--text-main);
+      white-space: pre-line;
+    }
+
+    .divine-emphasis {
+      font-weight: 700;
+    }
+
+    .prayer-instruction {
+      font-style: italic;
+      font-size: 0.94em;
+      padding: 0.08rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    /* Scriptures - Compact Reference-to-Verse Pairing */
+    .scriptures-container {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .scripture-box {
+      background: var(--scripture-bg);
+      border-left: 3px solid var(--scripture-border);
+      border-radius: 0 1rem 1rem 0;
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .scripture-ref {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: calc(0.82rem * var(--font-scale));
+      color: var(--scripture-text);
+      letter-spacing: 0.03em;
+      line-height: 1.3;
+      margin-bottom: 0.15rem;
+    }
+
+    .scripture-verse {
+      font-family: var(--font-sans);
+      font-size: calc(0.95rem * var(--font-scale));
+      color: var(--scripture-text);
+      line-height: 1.52;
+      white-space: pre-line;
+    }
+
+    /* Footer Exhortation */
+    .exhortation-footer {
+      margin-top: 1.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .exhortation-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .exhortation-note {
+      font-family: var(--font-sans);
+      font-size: calc(1.02rem * var(--font-scale));
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--text-main);
+      background: var(--primary-light);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.9rem;
+      white-space: pre-line;
+    }
+
+    .ministry-credit {
+      margin-top: 1.25rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .ministry-credit strong {
+      color: var(--text-main);
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .ministry-credit a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .ministry-credit a:hover {
+      text-decoration: underline;
+    }
+
+    .status-box {
+      text-align: center;
+      padding: 2.25rem 1.25rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .status-box strong {
+      color: var(--text-main);
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    /* Cozy Scroll-to-Bottom Floating Button */
+    .scroll-bottom-btn {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 40;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: var(--primary);
+      border: 1px solid var(--text-muted);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease;
+    }
+
+    .scroll-bottom-btn:hover {
+      background: var(--surface);
+      border-color: var(--primary);
+      transform: translateY(2px);
+    }
+
+    .scroll-bottom-btn:active {
+      transform: scale(0.94);
+    }
+
+    .scroll-bottom-btn.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+    }
+
+    /* Mobile Responsive Breakpoints */
+    @media (max-width: 640px) {
+      .top-bar {
+        padding: 0.6rem 0.75rem;
+      }
+
+      .top-bar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.45rem;
+      }
+
+      .brand {
+        justify-content: center;
+        font-size: 0.9rem;
+      }
+
+      .controls-group {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      .date-selector-wrap {
+        flex: 1 1 100%;
+        justify-content: space-between;
+      }
+
+      .font-controls {
+        flex: 0 0 auto;
+        justify-content: center;
+      }
+
+      .date-trigger-btn {
+        min-height: 38px;
+        font-size: 0.92rem;
+      }
+
+      .nav-step-btn,
+      .font-btn,
+      .top-share-btn {
+        min-height: 38px;
+        min-width: 38px;
+        font-size: 0.92rem;
+      }
+
+      .controls-divider {
+        height: 24px;
+      }
+
+      .container {
+        margin-top: 0.85rem;
+        padding: 0 0.65rem;
+      }
+
+      .header-card {
+        padding: 1.25rem 1rem;
+        margin-bottom: 0.85rem;
+      }
+
+      .header-title {
+        font-size: 1.32rem;
+      }
+
+      .whatsapp-cta-wrap {
+        margin-bottom: 0.9rem;
+      }
+
+      .prayer-card {
+        padding: 0.9rem 0.95rem;
+      }
+
+      .scripture-box {
+        padding: 0.55rem 0.75rem;
+      }
+
+      .exhortation-footer {
+        padding: 1rem 0.95rem;
+      }
+
+      .scroll-bottom-btn {
+        right: 0.75rem;
+        bottom: 0.75rem;
+        width: 38px;
+        height: 38px;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <div class="container">
-    <div>
-      <h1 class="titleheading">REVIVAL HUB MINISTRY<br>MIDNIGHT PRAYER</h1>
-      <p class="normaltext">Select Prayer Month</p>
-      <div class="button-group">
-        <a href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://docs.google.com/document/d/1VBNoVhORPImZ7TBA0xF1M6UqtSLMzjg3u6POtmKZmsI/export?format=pdf" target="_blank">
-          <button class="btn">1. SEPTEMBER</button>
-        </a>
-        <a href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://docs.google.com/document/d/1rW27zvmmx5YM1PU7ck5CBAvrkulQJnncvQoVvTP7-xg/export?format=pdf" target="_blank">
-          <button class="btn">2. OCTOBER</button>
-        </a>
-        <a href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://docs.google.com/document/d/1RqNm6pmbss7tfOanhJkgtiAAyDGdJGhobJ29ogvVnjU/export?format=pdf" target="_blank">
-          <button class="btn">3. NOVEMBER</button>
-        </a>
-        <p class="emoji">🔥</p>
+
+  <nav class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <img src="icon.webp" alt="Revival Hub Ministry" class="brand-logo" width="26" height="26" />
+        <span>Revival Hub Ministry</span>
+      </div>
+
+      <div class="controls-group">
+        <div class="date-selector-wrap">
+          <button type="button" class="nav-step-btn" id="prevDayBtn" aria-label="Previous Day" title="Previous Day (Left Arrow)">
+            <svg class="nav-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"></path>
+              <path d="m12 19-7-7 7-7"></path>
+            </svg>
+          </button>
+
+          <div class="date-picker-anchor" id="datePickerAnchor">
+            <button
+              type="button"
+              class="date-trigger-btn"
+              id="dateTriggerBtn"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="calendarPopover"
+              title="Open Prayer Calendar"
+            >
+              <span id="selectedDateLabel">2026-05-16</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </button>
+
+            <div class="calendar-popover" id="calendarPopover" role="dialog" aria-label="Prayer Calendar">
+              <div class="calendar-header">
+                <button type="button" class="calendar-nav-btn" id="calPrevMonthBtn" aria-label="Previous Month">&lsaquo;</button>
+                <div class="calendar-period-selects">
+                  <select class="calendar-period-select" id="calMonthSelect" aria-label="Select Month"></select>
+                  <select class="calendar-period-select" id="calYearSelect" aria-label="Select Year"></select>
+                </div>
+                <button type="button" class="calendar-nav-btn" id="calNextMonthBtn" aria-label="Next Month">&rsaquo;</button>
+              </div>
+
+              <div class="calendar-weekdays" aria-hidden="true">
+                <div class="calendar-weekday">Sun</div>
+                <div class="calendar-weekday">Mon</div>
+                <div class="calendar-weekday">Tue</div>
+                <div class="calendar-weekday">Wed</div>
+                <div class="calendar-weekday">Thu</div>
+                <div class="calendar-weekday">Fri</div>
+                <div class="calendar-weekday">Sat</div>
+              </div>
+
+              <div class="calendar-grid" id="calendarGrid"></div>
+
+              <div class="calendar-footer">
+                <div class="calendar-legend">
+                  <span class="calendar-legend-item">
+                    <span class="legend-dot avail"></span>Uploaded
+                  </span>
+                  <span class="calendar-legend-item">
+                    <span class="legend-dot unavail"></span>Not uploaded
+                  </span>
+                </div>
+                <button type="button" class="calendar-today-btn" id="calTodayBtn">Today</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="nav-step-btn" id="nextDayBtn" aria-label="Next Day" title="Next Day (Right Arrow)">
+            <svg class="nav-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="font-controls" aria-label="Share and Font Size Controls">
+          <button type="button" class="top-share-btn" id="shareGuideBtn" aria-label="Copy and Share Full Prayer Guide" title="Copy full guide & share">
+            <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+          </button>
+          <span class="controls-divider" aria-hidden="true"></span>
+          <button type="button" class="font-btn" id="fontDecreaseBtn" aria-label="Decrease Font Size" title="Decrease font size">A&minus;</button>
+          <span class="font-label" id="fontScaleLabel">100%</span>
+          <button type="button" class="font-btn" id="fontIncreaseBtn" aria-label="Increase Font Size" title="Increase font size">A+</button>
+        </div>
       </div>
     </div>
-    <a href="https://tinyurl.com/bdj8emcc" target="_blank">
-		<button class="whatsapp-btn">💬 Join our WhatsApp Group</button>
-    </a>
+  </nav>
+
+  <main class="container" id="app">
+    <div class="status-box">Loading prayer guide...</div>
+  </main>
+
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite">
+    Prayers copied to clipboard
   </div>
+
+  <button
+    type="button"
+    class="scroll-bottom-btn"
+    id="scrollBottomBtn"
+    aria-label="Scroll to bottom"
+    title="Scroll to bottom"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 5v14"></path>
+      <path d="m19 12-7 7-7-7"></path>
+    </svg>
+  </button>
+
+  <script>
+    const MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    const SHORT_MONTH_NAMES = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+
+    const DEFAULT_DATE_ISO = '2026-05-16';
+    const STORAGE_KEY_LAST_DATE = 'revivalHub_lastSelectedDate';
+    const STORAGE_KEY_FONT_SCALE = 'revivalHub_fontScale';
+
+    const MIN_FONT_SCALE = 0.5;
+    const MAX_FONT_SCALE = 5;
+    const FONT_STEP = 0.05;
+
+    const AVAILABLE_DATES = new Set(
+      Array.isArray(window.PRAYER_MANIFEST) ? window.PRAYER_MANIFEST : []
+    );
+
+    let currentDayData = null;
+    let activeScriptEl = null;
+    let currentFontScale = 1;
+    let toastTimer = null;
+
+    let selectedIsoDate = DEFAULT_DATE_ISO;
+    let calViewYear = 2026;
+    let calViewMonth = 4; // 0-indexed (May)
+    let isCalendarOpen = false;
+
+    function savePreference(key, value) {
+      try {
+        localStorage.setItem(key, String(value));
+      } catch (e) {
+        document.cookie = `${key}=${encodeURIComponent(String(value))}; path=/; max-age=31536000; SameSite=Lax`;
+      }
+    }
+
+    function getPreference(key) {
+      try {
+        const stored = localStorage.getItem(key);
+        if (stored !== null) return stored;
+      } catch (e) {
+        // Ignore storage errors and check cookie
+      }
+
+      const match = document.cookie.match(
+        new RegExp('(?:^|; )' + key + '=([^;]*)')
+      );
+      return match ? decodeURIComponent(match[1]) : null;
+    }
+
+    function applyFontScale(scale) {
+      const clamped = Math.min(MAX_FONT_SCALE, Math.max(MIN_FONT_SCALE, Number(scale.toFixed(2))));
+      currentFontScale = clamped;
+      document.documentElement.style.setProperty('--font-scale', clamped);
+
+      const labelEl = document.getElementById('fontScaleLabel');
+      if (labelEl) {
+        labelEl.textContent = `${Math.round(clamped * 100)}%`;
+      }
+
+      savePreference(STORAGE_KEY_FONT_SCALE, clamped);
+      updateScrollBottomVisibility();
+    }
+
+    function saveLastDate(isoStr) {
+      savePreference(STORAGE_KEY_LAST_DATE, isoStr);
+    }
+
+    function getSavedDate() {
+      const saved = getPreference(STORAGE_KEY_LAST_DATE);
+      return saved && parseIsoDate(saved) ? saved : null;
+    }
+
+    function parseIsoDate(isoStr) {
+      if (typeof isoStr !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return null;
+      const [yearStr, monthStr, dayStr] = isoStr.split('-');
+      const year = Number(yearStr);
+      const monthIndex = Number(monthStr) - 1;
+      const day = Number(dayStr);
+
+      const dateObj = new Date(Date.UTC(year, monthIndex, day));
+      if (
+        dateObj.getUTCFullYear() !== year ||
+        dateObj.getUTCMonth() !== monthIndex ||
+        dateObj.getUTCDate() !== day
+      ) {
+        return null;
+      }
+
+      return {
+        iso: isoStr,
+        year,
+        monthIndex,
+        monthName: MONTH_NAMES[monthIndex],
+        day,
+        label: `${MONTH_NAMES[monthIndex]} ${day}, ${year}`,
+        scriptPath: `data/${year}/${MONTH_NAMES[monthIndex]}/${day}.js`
+      };
+    }
+
+    function formatIsoParts(year, monthIndex, day) {
+      const y = String(year).padStart(4, '0');
+      const m = String(monthIndex + 1).padStart(2, '0');
+      const d = String(day).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function shiftIsoDate(isoStr, deltaDays) {
+      const parsed = parseIsoDate(isoStr);
+      if (!parsed) return DEFAULT_DATE_ISO;
+      const d = new Date(Date.UTC(parsed.year, parsed.monthIndex, parsed.day + deltaDays));
+      return formatIsoParts(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+    }
+
+    function populatePeriodSelects() {
+      const monthSelect = document.getElementById('calMonthSelect');
+      const yearSelect = document.getElementById('calYearSelect');
+      if (!monthSelect || !yearSelect) return;
+
+      monthSelect.innerHTML = SHORT_MONTH_NAMES
+        .map((name, idx) => `<option value="${idx}">${name}</option>`)
+        .join('');
+      monthSelect.value = String(calViewMonth);
+
+      const years = new Set([calViewYear]);
+      for (let y = 2025; y <= 2100; y++) {
+        years.add(y);
+      }
+      AVAILABLE_DATES.forEach((iso) => {
+        const parsed = parseIsoDate(iso);
+        if (parsed) years.add(parsed.year);
+      });
+
+      const sortedYears = Array.from(years).sort((a, b) => a - b);
+      yearSelect.innerHTML = sortedYears
+        .map((y) => `<option value="${y}">${y}</option>`)
+        .join('');
+      yearSelect.value = String(calViewYear);
+    }
+
+    function setSelectedDateUI(isoStr) {
+      selectedIsoDate = isoStr;
+      const labelEl = document.getElementById('selectedDateLabel');
+      if (labelEl) {
+        labelEl.textContent = isoStr;
+      }
+      const parsed = parseIsoDate(isoStr);
+      if (parsed) {
+        calViewYear = parsed.year;
+        calViewMonth = parsed.monthIndex;
+      }
+      renderCalendarGrid();
+    }
+
+    function openCalendar() {
+      const popover = document.getElementById('calendarPopover');
+      const trigger = document.getElementById('dateTriggerBtn');
+      if (!popover || !trigger) return;
+
+      const parsed = parseIsoDate(selectedIsoDate);
+      if (parsed) {
+        calViewYear = parsed.year;
+        calViewMonth = parsed.monthIndex;
+      }
+
+      renderCalendarGrid();
+      popover.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+      isCalendarOpen = true;
+    }
+
+    function closeCalendar() {
+      const popover = document.getElementById('calendarPopover');
+      const trigger = document.getElementById('dateTriggerBtn');
+      if (!popover || !trigger) return;
+
+      popover.classList.remove('is-open');
+      trigger.setAttribute('aria-expanded', 'false');
+      isCalendarOpen = false;
+    }
+
+    function toggleCalendar() {
+      if (isCalendarOpen) {
+        closeCalendar();
+      } else {
+        openCalendar();
+      }
+    }
+
+    function renderCalendarGrid() {
+      const gridEl = document.getElementById('calendarGrid');
+      if (!gridEl) return;
+
+      populatePeriodSelects();
+
+      const firstDayOfMonth = new Date(Date.UTC(calViewYear, calViewMonth, 1)).getUTCDay();
+      const daysInMonth = new Date(Date.UTC(calViewYear, calViewMonth + 1, 0)).getUTCDate();
+
+      const cells = [];
+
+      for (let i = 0; i < firstDayOfMonth; i++) {
+        cells.push(`<button type="button" class="calendar-day-btn is-empty" tabindex="-1" aria-hidden="true"></button>`);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = formatIsoParts(calViewYear, calViewMonth, day);
+        const isAvailable = AVAILABLE_DATES.has(iso);
+        const isSelected = iso === selectedIsoDate;
+        const statusText = isAvailable ? 'Prayer uploaded' : 'Prayer not uploaded yet';
+
+        const classes = [
+          'calendar-day-btn',
+          isAvailable ? 'is-available' : 'is-unavailable',
+          isSelected ? 'is-selected' : ''
+        ].filter(Boolean).join(' ');
+
+        cells.push(`
+          <button
+            type="button"
+            class="${classes}"
+            data-iso="${iso}"
+            aria-label="${MONTH_NAMES[calViewMonth]} ${day}, ${calViewYear} — ${statusText}"
+            title="${MONTH_NAMES[calViewMonth]} ${day}, ${calViewYear} (${statusText})"
+          >
+            ${day}
+          </button>
+        `);
+      }
+
+      gridEl.innerHTML = cells.join('');
+
+      gridEl.querySelectorAll('.calendar-day-btn[data-iso]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const iso = btn.getAttribute('data-iso');
+          closeCalendar();
+          if (iso) {
+            loadDayByIso(iso);
+          }
+        });
+      });
+    }
+
+    function injectScript(src, globalName) {
+      return new Promise((resolve, reject) => {
+        if (activeScriptEl) {
+          activeScriptEl.remove();
+          activeScriptEl = null;
+        }
+
+        window[globalName] = null;
+
+        const script = document.createElement('script');
+        script.src = `${src}?v=${Date.now()}`;
+        script.async = true;
+
+        script.onload = () => {
+          if (window[globalName]) {
+            resolve(window[globalName]);
+          } else {
+            reject(new Error(`${globalName} not found in ${src}`));
+          }
+        };
+
+        script.onerror = () => {
+          reject(new Error(`Failed to load ${src}`));
+        };
+
+        activeScriptEl = script;
+        document.head.appendChild(script);
+      });
+    }
+
+    function formatPrayerText(rawText) {
+      if (typeof rawText !== 'string') return '';
+
+      const escaped = rawText
+        .trim()
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+
+      const divineTerms = [
+        'JEHOVAH ALMIGHTY',
+        'GOD ALMIGHTY',
+        'THE HOLY SPIRIT',
+        'HOLY SPIRIT',
+        'THE HOLY GHOST',
+        'HOLY GHOST',
+        'JEHOVAH',
+        'HOLINESS',
+        'THE FATHER OF SPIRITS',
+        'THE FATHER',
+        'FATHER',
+        'LORD',
+        'THE LORD',
+        'GOD',
+        'HIMSELF',
+        'YOURS',
+        'YOUR',
+        'THOU',
+        'THEE',
+        'THINE',
+        'THY',
+        'HIS',
+        'HIM',
+        'HE',
+        'YOU'
+      ];
+
+      const pattern = new RegExp(
+        '\\b(' + divineTerms.join('|') + ')\\b',
+        'g'
+      );
+
+      let formatted = escaped.replace(
+        pattern,
+        '<strong class="divine-emphasis">$1</strong>'
+      );
+
+      formatted = formatted.replace(
+        /(\{[^}]+\})/g,
+        '<span class="prayer-instruction">$1</span>'
+      );
+
+      return formatted;
+    }
+
+    function renderScriptures(scriptures) {
+      if (!scriptures || scriptures.length === 0) {
+        return '';
+      }
+
+      const items = scriptures.map(s => `
+        <div class="scripture-box">
+          <div class="scripture-ref">&#128214; ${formatPrayerText(s.reference)}</div>
+          <div class="scripture-verse">${formatPrayerText(s.verse)}</div>
+        </div>
+      `).join('');
+
+      return `<div class="scriptures-container">${items}</div>`;
+    }
+
+    function renderDay(data, dateMeta) {
+      const app = document.getElementById('app');
+      currentDayData = data;
+
+      if (!data) {
+        app.innerHTML = `
+          <div class="status-box">
+            <strong>Prayer for ${dateMeta.label} not uploaded yet</strong>
+            Please select another date from the calendar or use the arrow buttons above.
+          </div>
+        `;
+        updateScrollBottomVisibility();
+        return;
+      }
+
+      const displayDate = data.displayDate || dateMeta.label;
+      const title = data.title || 'Night Prayers';
+      const prayers = Array.isArray(data.prayers) ? data.prayers : [];
+
+      const prayersHtml = prayers.map((prayer, index) => `
+        <article class="prayer-card">
+          <div class="prayer-header">
+            <span class="prayer-badge">Prayer Point ${prayer.number ?? index + 1}</span>
+            <button class="copy-btn" onclick="copyPrayer(${index}, this)">Copy</button>
+          </div>
+          <div class="prayer-text">${formatPrayerText(prayer.text)}</div>
+          ${renderScriptures(prayer.scriptures)}
+        </article>
+      `).join('');
+
+      const footerHtml = data.footer ? `
+        <footer class="exhortation-footer">
+          <div class="exhortation-label">Charge &amp; Scriptural Anchor</div>
+          <div class="exhortation-note">${formatPrayerText(data.footer.note)}</div>
+          ${renderScriptures(data.footer.scriptures)}
+          <div class="ministry-credit">
+            <strong>${formatPrayerText(data.footer.ministry || 'REVIVAL HUB MINISTRY')}</strong>
+            ${
+              data.footer.shortLink
+                ? `<a href="https://${data.footer.shortLink.replace(/^https?:\/\//, '')}" target="_blank" rel="noopener">${formatPrayerText(data.footer.shortLink)}</a>`
+                : ''
+            }
+          </div>
+        </footer>
+      ` : '';
+
+      app.innerHTML = `
+        <header class="header-card">
+          <div class="header-date">📆 ${formatPrayerText(displayDate)}</div>
+          <h1 class="header-title">${formatPrayerText(title)}</h1>
+          <p class="header-subtitle">Midnight Prayer Guide &bull; ${prayers.length} Prayer Points</p>
+        </header>
+
+        <whatsapp-cta></whatsapp-cta>
+
+        <section class="prayer-list">
+          ${prayersHtml}
+        </section>
+
+        ${footerHtml}
+        <whatsapp-cta></whatsapp-cta>
+      `;
+
+      updateScrollBottomVisibility();
+    }
+
+    function showCopyToast(message = 'Prayers copied to clipboard') {
+      const toast = document.getElementById('copyToast');
+      if (!toast) return;
+
+      toast.textContent = message;
+      toast.classList.add('is-visible');
+
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+      }
+
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('is-visible');
+      }, 2200);
+    }
+
+    function copyPrayer(index, btnElement) {
+      if (!currentDayData || !currentDayData.prayers || !currentDayData.prayers[index]) {
+        return;
+      }
+
+      const prayer = currentDayData.prayers[index];
+      let copyText = `${prayer.number ?? index + 1}. ${prayer.text}`;
+
+      if (prayer.scriptures && prayer.scriptures.length > 0) {
+        const refList = prayer.scriptures
+          .map(s => `\n${s.reference}: "${s.verse}"`)
+          .join('\n');
+
+        copyText += `\n${refList}`;
+      }
+
+      navigator.clipboard.writeText(copyText).then(() => {
+        const original = btnElement.textContent;
+        btnElement.textContent = 'Copied!';
+        setTimeout(() => {
+          btnElement.textContent = original;
+        }, 1500);
+      }).catch(err => {
+        console.error('Could not copy prayer:', err);
+        alert('Unable to copy. Please try again.');
+      });
+    }
+
+    function buildPlainGuideText() {
+      if (!currentDayData) return '';
+
+      const title = currentDayData.title || 'Night Prayers';
+      const dateLabel = currentDayData.displayDate || selectedIsoDate;
+      const prayers = Array.isArray(currentDayData.prayers) ? currentDayData.prayers : [];
+
+      const lines = [
+        'THE WALK ON THE ALTAR | NIGHT PRAYERS',
+        dateLabel,
+        title.toUpperCase(),
+        '----------------------------------------'
+      ];
+
+      prayers.forEach((prayer, index) => {
+        const num = prayer.number ?? index + 1;
+        lines.push(`\n${num}. ${prayer.text.trim()}`);
+
+        if (prayer.scriptures && prayer.scriptures.length > 0) {
+          prayer.scriptures.forEach(s => {
+            lines.push(`${s.reference}: "${s.verse.trim()}"`);
+          });
+        }
+      });
+
+      if (currentDayData.footer) {
+        lines.push('\n----------------------------------------');
+        if (currentDayData.footer.note) {
+          lines.push(`CHARGE: ${currentDayData.footer.note.trim()}`);
+        }
+        if (currentDayData.footer.scriptures && currentDayData.footer.scriptures.length > 0) {
+          currentDayData.footer.scriptures.forEach(s => {
+            lines.push(`${s.reference}: "${s.verse.trim()}"`);
+          });
+        }
+      }
+
+      const ministry = currentDayData.footer?.ministry || 'REVIVAL HUB MINISTRY';
+      const link = currentDayData.footer?.shortLink
+        ? `https://${currentDayData.footer.shortLink.replace(/^https?:\/\//, '')}`
+        : window.location.href;
+
+      lines.push(`\n${ministry}`);
+      lines.push(link);
+
+      return lines.join('\n');
+    }
+
+    async function copyToClipboardPlain(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+
+    async function copyAndShareGuide(btnElement) {
+      const plainText = buildPlainGuideText();
+      if (!plainText) return;
+
+      const title = currentDayData.title || 'Night Prayers';
+      const dateLabel = currentDayData.displayDate || selectedIsoDate;
+
+      try {
+        await copyToClipboardPlain(plainText);
+        showCopyToast('Prayers copied to clipboard');
+        if (btnElement) {
+          btnElement.classList.add('is-copied');
+          setTimeout(() => {
+            btnElement.classList.remove('is-copied');
+          }, 1600);
+        }
+      } catch (err) {
+        console.error('Could not copy guide:', err);
+        showCopyToast('Unable to copy prayers');
+      }
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `${title} (${dateLabel})`,
+            text: plainText
+          });
+        } catch (err) {
+          if (err.name !== 'AbortError') {
+            console.error('Share failed:', err);
+          }
+        }
+      }
+    }
+
+    function updateScrollBottomVisibility() {
+      const btn = document.getElementById('scrollBottomBtn');
+      if (!btn) return;
+
+      const docHeight = document.documentElement.scrollHeight;
+      const scrollPos = window.scrollY + window.innerHeight;
+      const isNearBottom = docHeight - scrollPos < 100;
+      const hasEnoughScroll = docHeight > window.innerHeight + 140;
+
+      if (!hasEnoughScroll || isNearBottom) {
+        btn.classList.add('is-hidden');
+      } else {
+        btn.classList.remove('is-hidden');
+      }
+    }
+
+    function stepDay(deltaDays) {
+      loadDayByIso(shiftIsoDate(selectedIsoDate || DEFAULT_DATE_ISO, deltaDays));
+    }
+
+    async function loadDayByIso(isoStr) {
+      const app = document.getElementById('app');
+      const dateMeta = parseIsoDate(isoStr);
+
+      if (!dateMeta) {
+        app.innerHTML = `
+          <div class="status-box">
+            <strong>Invalid Date</strong>
+            Please select a valid date from the calendar.
+          </div>
+        `;
+        return;
+      }
+
+      saveLastDate(dateMeta.iso);
+      setSelectedDateUI(dateMeta.iso);
+      currentDayData = null;
+
+      app.innerHTML = `
+        <div class="status-box">
+          Loading prayers for <strong>${dateMeta.label}</strong>...
+        </div>
+      `;
+
+      updateScrollBottomVisibility();
+
+      try {
+        const dayData = await injectScript(
+          dateMeta.scriptPath,
+          'PRAYER_DAY'
+        );
+
+        if (Array.isArray(dayData.prayers)) {
+          dayData.prayers.forEach((prayer, index) => {
+            prayer.number = index + 1;
+          });
+        }
+
+        renderDay(dayData, dateMeta);
+
+      } catch (err) {
+        app.innerHTML = `
+          <div class="status-box">
+            <strong>Prayer for ${dateMeta.label} not uploaded yet</strong>
+            Please select another date from the calendar or use the arrow buttons above.
+          </div>
+        `;
+        updateScrollBottomVisibility();
+        console.error(err);
+      }
+    }
+
+    function init() {
+      const prevBtn = document.getElementById('prevDayBtn');
+      const nextBtn = document.getElementById('nextDayBtn');
+      const dateTriggerBtn = document.getElementById('dateTriggerBtn');
+      const datePickerAnchor = document.getElementById('datePickerAnchor');
+      const calPrevMonthBtn = document.getElementById('calPrevMonthBtn');
+      const calNextMonthBtn = document.getElementById('calNextMonthBtn');
+      const calMonthSelect = document.getElementById('calMonthSelect');
+      const calYearSelect = document.getElementById('calYearSelect');
+      const calTodayBtn = document.getElementById('calTodayBtn');
+      const decreaseBtn = document.getElementById('fontDecreaseBtn');
+      const increaseBtn = document.getElementById('fontIncreaseBtn');
+      const shareGuideBtn = document.getElementById('shareGuideBtn');
+      const scrollBottomBtn = document.getElementById('scrollBottomBtn');
+
+      const savedScale = parseFloat(getPreference(STORAGE_KEY_FONT_SCALE));
+      applyFontScale(!Number.isNaN(savedScale) ? savedScale : 1);
+
+      decreaseBtn.addEventListener('click', () => {
+        applyFontScale(currentFontScale - FONT_STEP);
+      });
+
+      increaseBtn.addEventListener('click', () => {
+        applyFontScale(currentFontScale + FONT_STEP);
+      });
+
+      shareGuideBtn.addEventListener('click', () => {
+        copyAndShareGuide(shareGuideBtn);
+      });
+
+      dateTriggerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleCalendar();
+      });
+
+      calMonthSelect.addEventListener('click', (e) => e.stopPropagation());
+      calYearSelect.addEventListener('click', (e) => e.stopPropagation());
+
+      calMonthSelect.addEventListener('change', (e) => {
+        calViewMonth = Number(e.target.value);
+        renderCalendarGrid();
+      });
+
+      calYearSelect.addEventListener('change', (e) => {
+        calViewYear = Number(e.target.value);
+        renderCalendarGrid();
+      });
+
+      calPrevMonthBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        calViewMonth -= 1;
+        if (calViewMonth < 0) {
+          calViewMonth = 11;
+          calViewYear -= 1;
+        }
+        renderCalendarGrid();
+      });
+
+      calNextMonthBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        calViewMonth += 1;
+        if (calViewMonth > 11) {
+          calViewMonth = 0;
+          calViewYear += 1;
+        }
+        renderCalendarGrid();
+      });
+
+      calTodayBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const now = new Date();
+        const todayIso = formatIsoParts(now.getFullYear(), now.getMonth(), now.getDate());
+        closeCalendar();
+        loadDayByIso(todayIso);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (isCalendarOpen && datePickerAnchor && !datePickerAnchor.contains(e.target)) {
+          closeCalendar();
+        }
+      });
+
+      prevBtn.addEventListener('click', () => stepDay(-1));
+      nextBtn.addEventListener('click', () => stepDay(1));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isCalendarOpen) {
+          closeCalendar();
+          return;
+        }
+
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') {
+          return;
+        }
+
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepDay(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepDay(1);
+        }
+      });
+
+      scrollBottomBtn.addEventListener('click', () => {
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: 'smooth'
+        });
+      });
+
+      window.addEventListener('scroll', updateScrollBottomVisibility, { passive: true });
+      window.addEventListener('resize', updateScrollBottomVisibility, { passive: true });
+
+      const initialDate = getSavedDate() || DEFAULT_DATE_ISO;
+      loadDayByIso(initialDate);
+    }
+
+    class WhatsAppCta extends HTMLElement {
+      connectedCallback() {
+        this.innerHTML = `
+          <div class="whatsapp-cta-wrap">
+            <a href="https://tinyurl.com/bdj8emcc" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+              <span class="whatsapp-icon-badge" aria-hidden="true">
+                <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+              </span>
+              <span>Join WhatsApp Group</span>
+            </a>
+          </div>
+        `;
+      }
+    }
+    customElements.define('whatsapp-cta', WhatsAppCta);
+
+    init();
+  </script>
+
 </body>
 </html>

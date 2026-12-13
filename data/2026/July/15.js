@@ -1,0 +1,31 @@
+export const prayerGuide15 = {
+  date: "July 15th, 2026",
+  title: "THE WALK ON THE ALTAR 🛐🔥",
+  link: "rhministry.github.io/night_prayers/",
+  prayerPoints: [
+    "1. HEAVENLY FATHER, I thank YOU for YOUR communion and fellowship of YOUR HOLY SPIRIT in Jesus’ Name. Amen 🙏🙇🤲",
+    "2. {Sing songs of Thanksgiving, Praise & Worship unto GOD ALMIGHTY sincerely from your heart}.",
+    "3. {Sing Psalms 103 & 113 as Praise unto GOD ALMIGHTY}.",
+    "4. HOLY GHOST, that which YOU did in the life of Apostle Paul: DO IT TONIGHT in my life in the mighty name of Jesus. Amen.",
+    "5. HOLY GHOST, pluck out every strand of self from my soul and mind in Jesus' Name. Amen🙏.",
+    "6. FATHER GOD, that which I have which I cannot handle, take it away from me and grant me YOUR Grace the capacity to not become a slave to my desires in Jesus' Name. Amen.",
+    "7. FATHER, whatever is choking YOUR PRESENCE and HOLY SPIRIT in my life, root it out tonight in Jesus' Name. Amen.",
+    "8. FATHER, whatever disqualifies me from being used by YOU. Please have Mercy upon me tonight. {sincerely confess all sinful acts you committed that you can remember}, write my name in your Book of Life and wash me clean with the Blood of Jesus. I accept Jesus Christ as my LORD and SAVIOUR. Thank YOU FATHER for YOUR forgiveness in Jesus' Name. Amen.",
+    "9. HOLY GHOST, calibrate my soul to be sensitive, obedient and submitted to YOUR VOICE & YOUR PERFECT WILL always in Jesus' Name. Amen.",
+    "10. HOLY GHOST, remove my gaze from the cares of this world and fix my attention on Jesus Christ and soul-winning in Jesus' Name. Amen.",
+    "11. {Intercede one by one for all your friends, enemies and family members alike who are still living in sin and beg THE HOLY GHOST to arrest them and deliver them from the clutches of sin just the way Saul was arrested on his way to Damascus to become a mighty Evangelist for GOD ALMIGHTY} in Jesus' Name. Amen.",
+    "12. HOLY FATHER, the zeal and Grace to live HOLY and influence others for YOU, grant unto me tonight in Jesus' Name. Amen.",
+    "13. FATHER, for every area of my life that I'm yet stubborn, hardened, or stiff-necked, refusing to give up my sins and do YOUR PERFECT WILL, please CHATISE me and humble me from tonight. Circumcise and excise out of me every seed of pride, rebellion, stubborn, disobedience, ignorance and arrogance tonight in Jesus' Name. Amen.",
+    "14. HOLY FATHER, deliver me from every distractions that's stealing my youth and eating my years. Train me to be FOCUSED and DILIGENT. Build in my heart a fortress capable of resisting all forms of temptations and trials of the enemy sent to derail me out of Destiny in Jesus' Name. Amen.",
+    "15. HOLY GHOST, time is going. Please save me from the distractions, lusts and pride of the age. In any area, I'm wasting my years and not utilizing my potentials to the best of my ability, and in the right manner, FATHER GOD please intervene and correct my foolishness in Jesus' Name. Amen.",
+    "16. HEAVENLY FATHER, the temptation is strong. I admit that I cannot overcome this alone. Please, save me from the snares of the temptress and temptors. Grant me strength to reject every advances from Delilahs and Jezebels in my workplace, school, home, community, etc. And give me the discernment and wisdom to know when a friendship is heading towards immoral grounds 🙏😟 in Jesus' Name. Amen.",
+    "17. FATHER GOD, I desire THE FRUITS OF YOUR HOLY SPIRIT. Empower me with YOUR Divine Nature tonight to live HOLY both in the secret and public in Jesus' Name. Amen.",
+    "18. HOLY FATHER, save the church of Nigeria from false doctrine, lukewarmness, perversion, shortsightedness, pride, carnality and false prophets in Jesus' Name. Amen.",
+    "19. HOLY GHOST, ARISE tonight and AWAKE the Samsons of our generations. Tonight, I plead on behalf of as many of them whose hairs Delilah have shaved, please have mercy upon them tonight. Give them a second chance. Encounter them one again! Purge them! Try them and re-enlist the genuinely repentant back to YOUR army and to the battleground in Jesus' Name. Amen.",
+    "20. FAITHFUL FATHER, as YOU promised in Matthew 7:7-11, that you will answer when I ask anything from YOU in prayers, I ask tonight that YOU… {first Thank GOD ALMIGHTY for what HE has done for you in the previous month, then ask all your heart desires for this new month of May in faith. Finally, thank HIM in faith for answering your prayers}.",
+    "21. {PRAY THIS IN FAITH:} JEHOVAH RAPHA, thank You for healing me from {specifically mention by name whatever infirmity/sickness whether spiritual or physical that you believe GOD ALMIGHTY is healing you from tonight by HIS MERCY & GRACE} in Jesus’ Name. Amen.",
+    "22. HOLY SPIRIT, while men chase for gold, while some pursue after silver. I desire a Eternal Relationship with YOU tonight. I want to walk with YOU as Enoch walked with YOU insomuch that he had the testimony that 'he pleased YOU and was not, because YOU took him' (Hebrews 11:5)",
+    "23. Oh HOLY GHOST, I have just one life to live. Please, take this one life I have and use it for YOUR WILL. Give me Grace me to surrender all to YOU and to remain obedient to YOU. Teach me YOUR ways: teach me how to Love like Jesus loved THE FATHER and HIS Creatures in Jesus' Name. Amen🙏",
+    "24. FATHER, in all my endeavors and ambitions on earth, I ask that 'Not my will but YOUR WILL shall be done in my life' in Jesus' Name. I submit, sacrifice and surrender to YOUR TOTAL LORDSHIP. Take control over my vessels and use me to bring Revival to my generation in Jesus' Name. Amen."
+  ]
+};
