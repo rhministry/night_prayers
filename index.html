@@ -95,6 +95,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
     }
 
     .brand-logo {
@@ -917,10 +920,15 @@
 
   <nav class="top-bar">
     <div class="top-bar-inner">
-      <div class="brand">
+      <a
+        href="https://tinyurl.com/bdj8emcc"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="brand"
+      >
         <img src="icon.webp" alt="Revival Hub Ministry" class="brand-logo" width="26" height="26" />
         <span>Revival Hub Ministry</span>
-      </div>
+      </a>
 
       <div class="controls-group">
         <div class="date-selector-wrap">
@@ -941,7 +949,7 @@
               aria-controls="calendarPopover"
               title="Open Prayer Calendar"
             >
-              <span id="selectedDateLabel">2026-05-16</span>
+              <span id="selectedDateLabel"></span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                 <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -1045,7 +1053,6 @@
       'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
     ];
 
-    const DEFAULT_DATE_ISO = '2026-05-16';
     const STORAGE_KEY_LAST_DATE = 'revivalHub_lastSelectedDate';
     const STORAGE_KEY_FONT_SCALE = 'revivalHub_fontScale';
 
@@ -1062,9 +1069,17 @@
     let currentFontScale = 1;
     let toastTimer = null;
 
+    function getTodayIso() {
+      const now = new Date();
+      return formatIsoParts(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+
+    const DEFAULT_DATE_ISO = getTodayIso();
+    const initialParsed = parseIsoDate(DEFAULT_DATE_ISO);
+
     let selectedIsoDate = DEFAULT_DATE_ISO;
-    let calViewYear = 2026;
-    let calViewMonth = 4; // 0-indexed (May)
+    let calViewYear = initialParsed ? initialParsed.year : new Date().getFullYear();
+    let calViewMonth = initialParsed ? initialParsed.monthIndex : new Date().getMonth();
     let isCalendarOpen = false;
 
     function savePreference(key, value) {
@@ -1735,8 +1750,7 @@
 
       calTodayBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const now = new Date();
-        const todayIso = formatIsoParts(now.getFullYear(), now.getMonth(), now.getDate());
+        const todayIso = getTodayIso();
         closeCalendar();
         loadDayByIso(todayIso);
       });
