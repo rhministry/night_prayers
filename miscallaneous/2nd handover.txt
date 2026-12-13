@@ -1,0 +1,413 @@
+# HANDOVER NOTE — REVIVAL HUB MINISTRY: MAY MIDNIGHT PRAYER GUIDE
+
+## 1. PROJECT BACKGROUND
+
+I am working on the **Revival Hub Ministry — Midnight Prayer Guide** website.
+
+The project involves converting the daily prayer-guide content supplied in text files (`.txt`) into individual JavaScript (`.js`) content files that can be displayed by the website.
+
+The website has an existing structure:
+
+- `index.html` — displays the prayer content, scripture references, and footer.
+- `days-manifest.js` — contains the list of available prayer days and their corresponding content-file paths.
+- `May/` — contains the individual JavaScript files for May.
+- Each daily JavaScript file contains the prayer data that the website reads and displays.
+
+An earlier working session established the content and formatting conventions. The assistant also worked on a rewritten `16.js` file.
+
+**Your task now is to continue the work for the May ZIP I have attached.**
+
+IMPORTANT: I do NOT want you to convert the files using an automated script, bulk replacement, or a programmatic transformation. I want you to carefully read and manually convert the contents of each text file into the appropriate JavaScript structure.
+
+Accuracy, preservation of the original prayer content, and adherence to my capitalization rules are more important than speed.
+
+---
+
+## 2. FIRST AND MOST IMPORTANT RULE: CONVERT FOREIGN OR STYLIZED CHARACTERS INTO NORMAL PLAIN TEXT
+
+Some scripture quotations contain unusual Unicode characters, especially small-capital letters and characters that resemble ordinary English letters.
+
+These must be converted into normal, readable English/Latin text.
+
+For example, the source may contain unusual characters in words such as:
+
+- `sHALL`
+- `fOR`
+- `WHOsO`
+- `ᴢION`
+- `INIϙUITIEs`
+
+Convert foreign or stylized letter characters to their ordinary English equivalents.
+
+For example:
+
+**Source-style text:**
+
+`WHOsO DIGGETH A PIT (fOR YOU) sHALL fALL THEREIN: AND HE THAT ROLLETH A sTONE (fOR YOU), IT WILL RETURN UPON HIM.`
+
+**Expected plain-text result:**
+
+`Whoso diggeth a pit (for you) shall fall therein: and he that rolleth a stone (for you), it will return upon him.`
+
+The important point is that unusual character glyphs must not remain in the final text. Use ordinary keyboard-readable English letters instead.
+
+Specific examples include:
+
+- Replace `ᴢ` with ordinary `Z` or `z`, according to the intended capitalization.
+- Replace `ϙ` with ordinary `Q` or `q`, according to the intended word.
+- Convert small-capital Unicode letters into their normal Latin equivalents.
+- Remove invisible formatting characters where they serve no purpose.
+
+Do not change the meaning of the scripture or prayer while doing this.
+
+**Do not automatically rewrite all text into conventional sentence case.** Preserve the source's intended emphasis and capitalization, except where my Godhead capitalization rules below require a change.
+
+Also, do not remove ordinary punctuation, quotation marks, brackets, parentheses, or meaningful emphasis.
+
+---
+
+## 3. STRICT GODHEAD CAPITALIZATION RULES
+
+These rules are extremely important and must be applied throughout every converted file.
+
+### A. Names and titles referring to the GODHEAD
+
+All names and titles referring to GOD, THE FATHER, or THE HOLY SPIRIT must be written in FULL CAPITAL LETTERS.
+
+Examples:
+
+- GOD
+- FATHER
+- THE FATHER
+- LORD
+- JEHOVAH ALMIGHTY
+- HOLY SPIRIT
+- THE HOLY SPIRIT
+- HOLY GHOST
+- THE HOLY GHOST
+- GOD ALMIGHTY
+- HEAVENLY FATHER
+- FATHER LORD
+
+Where a title refers to GOD, capitalize the entire title.
+
+### B. Pronouns referring to GOD, THE FATHER, or the HOLY SPIRIT
+
+All pronouns referring to GOD, THE FATHER, or the HOLY SPIRIT must be written in FULL CAPITAL LETTERS.
+
+Examples:
+
+- HE
+- HIM
+- HIS
+- HIMSELF
+- YOU
+- YOUR
+- YOURS
+- THOU
+- THEE
+- THY
+- THINE
+
+Examples of the expected treatment:
+
+- `Thank YOU, LORD.`
+- `FATHER, let YOUR will be done.`
+- `May HE glorify HIS Name.`
+- `HOLY SPIRIT, take control of my life and fill me with YOUR Presence.`
+
+Apply this rule even when the pronoun appears in a scripture quotation.
+
+### C. Special exception: JESUS CHRIST
+
+The names **Jesus** and **Christ** must remain in normal title case, not FULL CAPS.
+
+Examples:
+
+- Jesus
+- Christ
+- Jesus Christ
+- Jesus' Name
+- Christ Jesus
+
+Pronouns referring specifically to Jesus or Christ must have only their first letter capitalized.
+
+Examples:
+
+- He
+- Him
+- His
+- Himself
+
+Do NOT write these as HE, HIM, HIS, or HIMSELF when they refer to Jesus or Christ.
+
+### D. Ordinary people must not receive Godhead capitalization
+
+Pronouns referring to ordinary human beings must remain in normal capitalization.
+
+This includes:
+
+- Enoch
+- Saul
+- Friends and family members
+- Enemies and adversaries
+- Other biblical people
+- People mentioned in instructions or scripture quotations
+
+For example, if a passage says Enoch pleased GOD and GOD translated him, the pronoun referring to Enoch should be `him`, not `HIM`.
+
+Similarly, ordinary references to people must not be capitalized merely because the sentence also mentions GOD.
+
+**Always determine who the pronoun refers to before applying capitalization.**
+
+---
+
+## 4. PRESERVE THE ORIGINAL PRAYER CONTENT
+
+Do not summarize, shorten, paraphrase, rewrite, or omit any prayer point.
+
+Preserve:
+
+- Every prayer point.
+- Every declaration.
+- Every instruction inside curly braces.
+- Every scripture reference.
+- Every scripture quotation.
+- Every worship instruction.
+- Every intercession instruction.
+- Every explanatory note.
+- Every closing statement.
+- Every ministry source and footer.
+
+The original text sometimes contains personal instructions such as:
+
+- Mention your name and the names of friends and family members.
+- Confess particular sinful addictions or spiritual struggles.
+- Sing specified Psalms.
+- Intercede for friends, enemies, and family members.
+- Thank GOD ALMIGHTY for specific blessings.
+
+These are intentional parts of the prayer guide. Preserve them.
+
+Do not replace them with generic descriptions.
+
+### Do not silently correct the author's wording
+
+If a sentence appears grammatically unusual, preserve it unless I explicitly authorize corrections.
+
+The task is primarily a careful conversion and formatting exercise, not a theological or editorial rewrite.
+
+If something appears to be a genuine mistake, flag it for my attention instead of silently changing it.
+
+---
+
+## 5. PRESERVE THE SCRIPTURE REFERENCES AND QUOTATIONS
+
+The May files contain scripture references followed by quotations.
+
+Preserve the references and their corresponding passages.
+
+Examples of the reference style found in the files include:
+
+- Isaiah 54:17
+- Proverbs 26:27
+- Psalms 35:1-8
+- Joel 2:25-27, 32
+- Hebrews 11:5
+- Matthew 7:7-11
+- 2 Chronicles 7:14
+
+Do not remove a scripture quotation simply because it is lengthy or appears more than once.
+
+Some scripture passages are repeated across different days. This is intentional unless I tell you otherwise.
+
+Preserve the original order of the passages and their associated prayer points.
+
+---
+
+## 6. PRESERVE PRAYER POINT ORDER AND NUMBERING
+
+Keep the prayer points in the same order in which they appear in the source files.
+
+Some source files contain repeated numbering, such as multiple prayer points numbered `6`.
+
+Do not assume this is a mistake and arbitrarily delete or rearrange content.
+
+The existing website architecture can assign displayed prayer numbers dynamically using the order of the prayer array.
+
+The earlier implementation used:
+
+`window.PRAYER_DAY.prayers.forEach((prayer, index) => { prayer.number = index + 1; });`
+
+Therefore, preserve the order and content of the prayer points. Do not introduce numbering errors or omit entries.
+
+---
+
+## 7. JAVASCRIPT CONVERSION REQUIREMENTS
+
+Convert each daily `.txt` file into its corresponding `.js` content file, following the established project structure.
+
+The JavaScript must:
+
+- Follow the existing data structure used by the website.
+- Contain valid JavaScript syntax.
+- Preserve the full content of each prayer point.
+- Preserve scripture references and quotations.
+- Preserve the correct sequence of the prayers.
+- Keep the data suitable for the existing `index.html` renderer.
+- Avoid introducing unnecessary changes to the website architecture.
+
+Do not invent a new data structure.
+
+If the existing `16.js` file or another working JavaScript file is available, study it and use it as the structural reference.
+
+If you cannot access the previous JavaScript example, ask me to provide it rather than guessing the schema.
+
+### Important distinction about bold formatting
+
+The actual JavaScript prayer data should contain clean, plain text.
+
+Do not insert HTML tags such as `<b>` or `<strong>` into the prayer text merely to bold the names of GOD or the pronouns referring to HIM.
+
+The website's HTML renderer is responsible for applying the appropriate bold styling when displaying the content.
+
+This keeps the underlying prayer text clean when copied or reused.
+
+---
+
+## 8. FORMATTING, SYMBOLS, AND SPECIAL INSTRUCTIONS
+
+The text files contain formatting markers and symbols, including:
+
+- Asterisks used for emphasis.
+- Curly braces around instructions.
+- Quotation marks.
+- Parentheses.
+- Scripture and prayer icons.
+- Arrows and decorative symbols.
+- Emojis.
+
+Preserve meaningful content and formatting.
+
+Where the existing JavaScript structure separates headings, prayers, scripture passages, and footer information into different fields, place the content in the appropriate fields.
+
+Do not mistake a decorative symbol for a letter that needs transliteration.
+
+The requirement to convert foreign character sets applies to stylized or unusual letters, not automatically to every emoji or decorative symbol.
+
+Preserve meaningful emojis and symbols unless the existing website format requires a specific presentation or I instruct you to remove them.
+
+---
+
+## 9. IMPORTANT OBSERVATIONS ABOUT THE ATTACHED MAY ZIP
+
+I inspected the ZIP. It contains these 14 text files:
+
+- `16.txt`
+- `19.txt`
+- `20.txt`
+- `21.txt`
+- `22.txt`
+- `23.txt`
+- `24.txt`
+- `25.txt`
+- `26.txt`
+- `27.txt`
+- `28.txt`
+- `29.txt`
+- `30.txt`
+- `31.txt`
+
+There are no `17.txt` or `18.txt` files in the archive.
+
+Also, `16.txt` displays the date **May 18th, 2026**, rather than May 16th.
+
+Do not automatically change that date or rename the file based on an assumption. Flag the discrepancy and ask me if it affects the conversion or file mapping.
+
+The files contain a mixture of:
+
+- Individual prayer points.
+- Scripture passages.
+- Repeated scripture passages.
+- Instructions for worship and thanksgiving.
+- Intercession instructions.
+- Personal declarations.
+- Ministry source information.
+- Prayer-guide website information.
+
+Some of the later May files are considerably longer than the earlier ones. Do not truncate them or assume that a shorter output is acceptable.
+
+---
+
+## 10. WORKFLOW I EXPECT
+
+Please work carefully and manually.
+
+1. Inspect the existing JavaScript structure before converting anything.
+2. Read each text file completely.
+3. Identify all prayer points, scripture references, quotations, instructions, and footer information.
+4. Convert unusual Unicode letter characters into ordinary English/Latin letters.
+5. Apply all my Godhead capitalization rules.
+6. Preserve the wording and sequence of the original content.
+7. Place the content into the correct JavaScript structure.
+8. Check that no prayer point or scripture passage has been omitted.
+9. Check that the JavaScript syntax is valid.
+10. Present the completed JavaScript files clearly, identifying the filename each one should have.
+
+Because I specifically requested manual conversion, do not write or execute a script to perform the conversion.
+
+If the files are too long to handle in one response, work in manageable batches. Finish each file completely before moving to the next. Do not sacrifice accuracy to process all files in one response.
+
+After each batch, clearly identify:
+
+- Which source files have been completed.
+- Which JavaScript files have been produced.
+- Any discrepancies or uncertainties that need my attention.
+- Which files remain.
+
+Do not claim that a file has been completed unless its entire content has actually been converted.
+
+---
+
+## 11. FINAL QUALITY-CONTROL CHECKLIST
+
+Before presenting each converted JavaScript file, verify the following:
+
+- [ ] All source prayer points are present.
+- [ ] All scripture references are present.
+- [ ] All scripture quotations are present and complete.
+- [ ] No content has been summarized or paraphrased.
+- [ ] Unusual Unicode letter characters have been converted into ordinary English/Latin letters.
+- [ ] GODHEAD names and titles are FULL CAPS.
+- [ ] Pronouns referring to GOD, FATHER, and HOLY SPIRIT are FULL CAPS.
+- [ ] Jesus and Christ remain title case.
+- [ ] Pronouns referring to Jesus/Christ use initial capitalization only.
+- [ ] Pronouns referring to ordinary people are not incorrectly capitalized.
+- [ ] Prayer-point order is preserved.
+- [ ] Instructions in curly braces are preserved.
+- [ ] Important symbols and emojis are retained where appropriate.
+- [ ] The ministry footer and website information are preserved.
+- [ ] The JavaScript follows the existing website data structure.
+- [ ] The JavaScript syntax is valid.
+
+---
+
+## 12. THE MOST IMPORTANT INSTRUCTION
+
+Do not treat this as an ordinary text-cleaning or code-conversion task.
+
+This is the preservation and preparation of the Revival Hub Ministry Midnight Prayer Guide.
+
+My priorities are:
+
+1. **Faithfulness to the original prayer content.**
+2. **Correct conversion of unusual characters into plain English/Latin text.**
+3. **Strict adherence to my Godhead capitalization rules.**
+4. **Preservation of every scripture, prayer, instruction, and declaration.**
+5. **Correct JavaScript structure compatible with the existing website.**
+
+Do not make independent theological, editorial, or structural decisions where the source or my instructions are clear.
+
+If anything is uncertain, ask me before changing it.
+
+Please acknowledge these instructions and begin by examining the existing JavaScript template and the attached May ZIP. Do not start converting until you understand the established JavaScript structure.

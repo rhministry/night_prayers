@@ -1,0 +1,100 @@
+Mode: APPLY (files updated)
+Scanned 209 .js file(s) in: C:\Users\ebene\Documents\Ebenezer\Revival Group\The Walk on the Altar\Website\data
+Loaded 183 proper noun(s) (including built-in book prefixes)
+Total modified string fields: 24
+======================================================================
+[2026\August\28.js] (verse)
+  BEFORE: And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR LORD.
+  AFTER : And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR lord.
+======================================================================
+[2026\August\29.js] (text)
+  BEFORE: HOLY GHOST, blanket me. Be my armour, be my shield, be my fortress and be MY LORD in Jesus' Name. Amen.
+  AFTER : HOLY GHOST, blanket me. Be my armour, be my shield, be my fortress and be MY lord in Jesus' Name. Amen.
+======================================================================
+[2026\August\29.js] (verse)
+  BEFORE: And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR LORD.
+  AFTER : And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR lord.
+======================================================================
+[2026\August\30.js] (text)
+  BEFORE: HOLY GHOST, make me holy indeed, rule me and be MY LORD in Jesus' Name. Amen.
+  AFTER : HOLY GHOST, make me holy indeed, rule me and be MY lord in Jesus' Name. Amen.
+======================================================================
+[2026\August\30.js] (verse)
+  BEFORE: And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR LORD.
+  AFTER : And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR lord.
+======================================================================
+[2026\December\3.js] (text)
+  BEFORE: FATHER LORD Jesus, be MY LORD from today henceforth in Jesus' Name amen.
+  AFTER : FATHER LORD Jesus, be MY lord from today henceforth in Jesus' Name amen.
+======================================================================
+[2026\October\17.js] (verse)
+  BEFORE: And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR LORD.
+  AFTER : And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR lord.
+======================================================================
+[2026\October\17.js] (verse)
+  BEFORE: And that servant, which knew HIS LORD’s will, and prepared not himself, neither did according to his will, shall be beaten with many stripes. But he that knew not, and did commit things worthy of stripes, shall be beaten with few stripes. For unto whomsoever much is given, of him shall be much required: and to whom men have committed much, of him they will ask the more.
+  AFTER : And that servant, which knew HIS lord’s will, and prepared not himself, neither did according to his will, shall be beaten with many stripes. But he that knew not, and did commit things worthy of stripes, shall be beaten with few stripes. For unto whomsoever much is given, of him shall be much required: and to whom men have committed much, of him they will ask the more.
+======================================================================
+[2026\October\2.js] (verse)
+  BEFORE: For ye know the grace of OUR LORD Jesus Christ, that, though He was rich, yet for your sakes He became poor, that ye through His poverty might be rich.\n\nbut thou shalt remember THE LORD thy GOD: for it is HE that giveth thee power to get wealth, that HE may establish HIS covenant which HE sware unto thy fathers, as it is this day.
+  AFTER : For ye know the grace of OUR lord Jesus Christ, that, though He was rich, yet for your sakes He became poor, that ye through His poverty might be rich.\n\nbut thou shalt remember THE LORD thy GOD: for it is HE that giveth thee power to get wealth, that HE may establish HIS covenant which HE sware unto thy fathers, as it is this day.
+======================================================================
+[2026\September\11.js] (verse)
+  BEFORE: And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR LORD.
+  AFTER : And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR lord.
+======================================================================
+[2026\September\12.js] (verse)
+  BEFORE: And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR LORD.
+  AFTER : And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR lord.
+======================================================================
+[2026\September\13.js] (verse)
+  BEFORE: And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR LORD.
+  AFTER : And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR lord.
+======================================================================
+[2026\September\14.js] (verse)
+  BEFORE: And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR LORD.
+  AFTER : And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR lord.
+======================================================================
+[2026\September\15.js] (verse)
+  BEFORE: And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR LORD.
+  AFTER : And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR lord.
+======================================================================
+[2026\September\16.js] (verse)
+  BEFORE: And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR LORD.
+  AFTER : And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR lord.
+======================================================================
+[2026\September\16.js] (verse)
+  BEFORE: And that servant, which knew HIS LORD’s will, and prepared not himself, neither did according to his will, shall be beaten with many stripes. But he that knew not, and did commit things worthy of stripes, shall be beaten with few stripes. For unto whomsoever much is given, of him shall be much required: and to whom men have committed much, of him they will ask the more.
+  AFTER : And that servant, which knew HIS lord’s will, and prepared not himself, neither did according to his will, shall be beaten with many stripes. But he that knew not, and did commit things worthy of stripes, shall be beaten with few stripes. For unto whomsoever much is given, of him shall be much required: and to whom men have committed much, of him they will ask the more.
+======================================================================
+[2026\September\17.js] (verse)
+  BEFORE: And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR LORD.
+  AFTER : And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR lord.
+======================================================================
+[2026\September\17.js] (verse)
+  BEFORE: And that servant, which knew HIS LORD’s will, and prepared not himself, neither did according to his will, shall be beaten with many stripes. But he that knew not, and did commit things worthy of stripes, shall be beaten with few stripes. For unto whomsoever much is given, of him shall be much required: and to whom men have committed much, of him they will ask the more.
+  AFTER : And that servant, which knew HIS lord’s will, and prepared not himself, neither did according to his will, shall be beaten with many stripes. But he that knew not, and did commit things worthy of stripes, shall be beaten with few stripes. For unto whomsoever much is given, of him shall be much required: and to whom men have committed much, of him they will ask the more.
+======================================================================
+[2026\September\18.js] (verse)
+  BEFORE: And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR LORD.
+  AFTER : And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR lord.
+======================================================================
+[2026\September\18.js] (verse)
+  BEFORE: And that servant, which knew HIS LORD’s will, and prepared not himself, neither did according to his will, shall be beaten with many stripes. But he that knew not, and did commit things worthy of stripes, shall be beaten with few stripes. For unto whomsoever much is given, of him shall be much required: and to whom men have committed much, of him they will ask the more.
+  AFTER : And that servant, which knew HIS lord’s will, and prepared not himself, neither did according to his will, shall be beaten with many stripes. But he that knew not, and did commit things worthy of stripes, shall be beaten with few stripes. For unto whomsoever much is given, of him shall be much required: and to whom men have committed much, of him they will ask the more.
+======================================================================
+[2026\September\19.js] (verse)
+  BEFORE: And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR LORD.
+  AFTER : And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR lord.
+======================================================================
+[2026\September\19.js] (verse)
+  BEFORE: And that servant, which knew HIS LORD’s will, and prepared not himself, neither did according to his will, shall be beaten with many stripes. But he that knew not, and did commit things worthy of stripes, shall be beaten with few stripes. For unto whomsoever much is given, of him shall be much required: and to whom men have committed much, of him they will ask the more.
+  AFTER : And that servant, which knew HIS lord’s will, and prepared not himself, neither did according to his will, shall be beaten with many stripes. But he that knew not, and did commit things worthy of stripes, shall be beaten with few stripes. For unto whomsoever much is given, of him shall be much required: and to whom men have committed much, of him they will ask the more.
+======================================================================
+[2026\September\20.js] (verse)
+  BEFORE: And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR LORD.
+  AFTER : And hope maketh not ashamed; because the love of GOD is shed abroad in our hearts by THE HOLY GHOST which is given unto us.\n\nfor I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of GOD, which is in Christ Jesus OUR lord.
+======================================================================
+[2026\September\20.js] (verse)
+  BEFORE: And that servant, which knew HIS LORD’s will, and prepared not himself, neither did according to his will, shall be beaten with many stripes. But he that knew not, and did commit things worthy of stripes, shall be beaten with few stripes. For unto whomsoever much is given, of him shall be much required: and to whom men have committed much, of him they will ask the more.
+  AFTER : And that servant, which knew HIS lord’s will, and prepared not himself, neither did according to his will, shall be beaten with many stripes. But he that knew not, and did commit things worthy of stripes, shall be beaten with few stripes. For unto whomsoever much is given, of him shall be much required: and to whom men have committed much, of him they will ask the more.

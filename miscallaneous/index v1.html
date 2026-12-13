@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Walk on the Altar | Night Prayers</title>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #b45309;
+      --scripture-bg: #fffbeb;
+      --scripture-border: #d97706;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.06),
+                0 2px 4px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 4rem;
+    }
+
+    .top-bar {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 1rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .top-bar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .date-selector-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .date-selector-wrap label {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    input[type="date"]#dayPicker {
+      padding: 0.4rem 0.65rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .nav-step-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.4rem 0.65rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .nav-step-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 2rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .header-card {
+      background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);
+      color: #ffffff;
+      padding: 2.25rem 2rem;
+      border-radius: var(--radius);
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .header-date {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+    }
+
+    .header-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.85rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .header-subtitle {
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    .prayer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .prayer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .prayer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .prayer-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--bg);
+      color: var(--text-main);
+    }
+
+    .prayer-text {
+      font-size: 1.05rem;
+      color: var(--text-main);
+      white-space: pre-line;
+    }
+
+    .divine-emphasis {
+      font-weight: 800;
+    }
+
+    .prayer-instruction {
+      background: #f1f5f9;
+      color: #334155;
+      font-style: italic;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    .scriptures-container {
+      margin-top: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .scripture-box {
+      background: var(--scripture-bg);
+      border-left: 4px solid var(--scripture-border);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.25rem;
+    }
+
+    .scripture-ref {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .scripture-verse {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.97rem;
+      color: #451a03;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .exhortation-footer {
+      margin-top: 3rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .exhortation-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .exhortation-note {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: var(--primary-light);
+      padding: 1.15rem 1.25rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+    }
+
+    .ministry-credit {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .ministry-credit strong {
+      color: var(--text-main);
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .ministry-credit a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .ministry-credit a:hover {
+      text-decoration: underline;
+    }
+
+    .status-box {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .status-box strong {
+      color: var(--text-main);
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    @media (max-width: 600px) {
+      .header-card {
+        padding: 1.75rem 1.25rem;
+      }
+
+      .header-title {
+        font-size: 1.45rem;
+      }
+
+      .prayer-card,
+      .exhortation-footer {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">Revival Hub Ministry</div>
+
+      <div class="date-selector-wrap">
+        <button type="button" class="nav-step-btn" id="prevDayBtn" aria-label="Previous Day">&larr;</button>
+        <label for="dayPicker">Select Date:</label>
+        <input type="date" id="dayPicker" aria-label="Select Prayer Date" />
+        <button type="button" class="nav-step-btn" id="nextDayBtn" aria-label="Next Day">&rarr;</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="app">
+    <div class="status-box">Loading prayer guide...</div>
+  </main>
+
+  <script>
+    const MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    // Adjust if your default landing date should be something else (e.g. '2026-05-16')
+    const DEFAULT_DATE_ISO = '2026-05-16';
+
+    let currentDayData = null;
+    let activeScriptEl = null;
+
+    function parseIsoDate(isoStr) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return null;
+      const [yearStr, monthStr, dayStr] = isoStr.split('-');
+      const year = Number(yearStr);
+      const monthIndex = Number(monthStr) - 1;
+      const day = Number(dayStr);
+
+      const dateObj = new Date(Date.UTC(year, monthIndex, day));
+      if (
+        dateObj.getUTCFullYear() !== year ||
+        dateObj.getUTCMonth() !== monthIndex ||
+        dateObj.getUTCDate() !== day
+      ) {
+        return null;
+      }
+
+      return {
+        iso: isoStr,
+        year,
+        monthIndex,
+        monthName: MONTH_NAMES[monthIndex],
+        day,
+        label: `${MONTH_NAMES[monthIndex]} ${day}, ${year}`,
+        scriptPath: `data/${year}/${MONTH_NAMES[monthIndex]}/${day}.js`
+      };
+    }
+
+    function shiftIsoDate(isoStr, deltaDays) {
+      const parsed = parseIsoDate(isoStr);
+      if (!parsed) return DEFAULT_DATE_ISO;
+      const d = new Date(Date.UTC(parsed.year, parsed.monthIndex, parsed.day + deltaDays));
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+      const day = String(d.getUTCDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function injectScript(src, globalName) {
+      return new Promise((resolve, reject) => {
+        if (activeScriptEl) {
+          activeScriptEl.remove();
+          activeScriptEl = null;
+        }
+
+        window[globalName] = null;
+
+        const script = document.createElement('script');
+        script.src = `${src}?v=${Date.now()}`;
+        script.async = true;
+
+        script.onload = () => {
+          if (window[globalName]) {
+            resolve(window[globalName]);
+          } else {
+            reject(new Error(`${globalName} not found in ${src}`));
+          }
+        };
+
+        script.onerror = () => {
+          reject(new Error(`Failed to load ${src}`));
+        };
+
+        activeScriptEl = script;
+        document.head.appendChild(script);
+      });
+    }
+
+    function formatPrayerText(rawText) {
+      if (typeof rawText !== 'string') return '';
+
+      const escaped = rawText
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+
+      const divineTerms = [
+        'JEHOVAH ALMIGHTY',
+        'GOD ALMIGHTY',
+        'HOLY SPIRIT',
+        'THE HOLY SPIRIT',
+        'HOLY GHOST',
+        'THE HOLY GHOST',
+        'JEHOVAH',
+        'THE',
+        'FATHER',
+        'LORD',
+        'GOD',
+        'HIMSELF',
+        'YOURS',
+        'YOUR',
+        'THOU',
+        'THEE',
+        'THINE',
+        'THY',
+        'HIS',
+        'HIM',
+        'HE',
+        'YOU'
+      ];
+
+      const pattern = new RegExp(
+        '\\b(' + divineTerms.join('|') + ')\\b',
+        'g'
+      );
+
+      let formatted = escaped.replace(
+        pattern,
+        '<strong class="divine-emphasis">$1</strong>'
+      );
+
+      formatted = formatted.replace(
+        /(\{[^}]+\})/g,
+        '<span class="prayer-instruction">$1</span>'
+      );
+
+      return formatted;
+    }
+
+    function renderScriptures(scriptures) {
+      if (!scriptures || scriptures.length === 0) {
+        return '';
+      }
+
+      const items = scriptures.map(s => `
+        <div class="scripture-box">
+          <div class="scripture-ref">
+            &#128214; ${formatPrayerText(s.reference)}
+          </div>
+
+          <div class="scripture-verse">
+            ${formatPrayerText(s.verse)}
+          </div>
+        </div>
+      `).join('');
+
+      return `<div class="scriptures-container">${items}</div>`;
+    }
+
+    function renderDay(data, dateMeta) {
+      const app = document.getElementById('app');
+      currentDayData = data;
+
+      if (!data) {
+        app.innerHTML = `
+          <div class="status-box">
+            <strong>No prayer guide available for ${dateMeta.label}</strong>
+            No entry was found at <code>${dateMeta.scriptPath}</code>. Try selecting another date.
+          </div>
+        `;
+        return;
+      }
+
+      const displayDate = data.displayDate || dateMeta.label;
+      const monthFolder = data.monthFolder || dateMeta.monthName;
+      const fileDay = data.fileDay ?? dateMeta.day;
+      const title = data.title || 'Night Prayers';
+      const prayers = Array.isArray(data.prayers) ? data.prayers : [];
+
+      const prayersHtml = prayers.map((prayer, index) => `
+        <article class="prayer-card">
+
+          <div class="prayer-header">
+            <span class="prayer-badge">
+              Prayer Point ${prayer.number ?? index + 1}
+            </span>
+
+            <button
+              class="copy-btn"
+              onclick="copyPrayer(${index}, this)"
+            >
+              Copy
+            </button>
+          </div>
+
+          <div class="prayer-text">
+            ${formatPrayerText(prayer.text)}
+          </div>
+
+          ${renderScriptures(prayer.scriptures)}
+
+        </article>
+      `).join('');
+
+      const footerHtml = data.footer ? `
+        <footer class="exhortation-footer">
+
+          <div class="exhortation-label">
+            Charge &amp; Scriptural Anchor
+          </div>
+
+          <div class="exhortation-note">
+            ${formatPrayerText(data.footer.note)}
+          </div>
+
+          ${renderScriptures(data.footer.scriptures)}
+
+          <div class="ministry-credit">
+            <strong>
+              ${formatPrayerText(
+                data.footer.ministry || 'REVIVAL HUB MINISTRY'
+              )}
+            </strong>
+
+            ${
+              data.footer.shortLink
+                ? `<a
+                    href="https://${data.footer.shortLink.replace(
+                      /^https?:\/\//,
+                      ''
+                    )}"
+                    target="_blank"
+                    rel="noopener"
+                  >${formatPrayerText(data.footer.shortLink)}</a>`
+                : ''
+            }
+          </div>
+
+        </footer>
+      ` : '';
+
+      app.innerHTML = `
+        <header class="header-card">
+
+          <div class="header-date">
+            ${formatPrayerText(displayDate)}
+            (${formatPrayerText(monthFolder)}
+            Day ${formatPrayerText(String(fileDay))})
+          </div>
+
+          <h1 class="header-title">
+            ${formatPrayerText(title)}
+          </h1>
+
+          <p class="header-subtitle">
+            Midnight Prayer Guide &bull;
+            ${prayers.length} Prayer Points
+          </p>
+
+        </header>
+
+        <section class="prayer-list">
+          ${prayersHtml}
+        </section>
+
+        ${footerHtml}
+      `;
+    }
+
+    function copyPrayer(index, btnElement) {
+      if (!currentDayData || !currentDayData.prayers || !currentDayData.prayers[index]) {
+        return;
+      }
+
+      const prayer = currentDayData.prayers[index];
+
+      let copyText =
+        `${prayer.number ?? index + 1}. ${prayer.text}`;
+
+      if (prayer.scriptures && prayer.scriptures.length > 0) {
+        const refList = prayer.scriptures
+          .map(s => `\n${s.reference}: "${s.verse}"`)
+          .join('\n');
+
+        copyText += `\n${refList}`;
+      }
+
+      navigator.clipboard.writeText(copyText).then(() => {
+        const original = btnElement.textContent;
+
+        btnElement.textContent = 'Copied!';
+
+        setTimeout(() => {
+          btnElement.textContent = original;
+        }, 1500);
+
+      }).catch(err => {
+        console.error('Could not copy prayer:', err);
+        alert('Unable to copy. Please try again.');
+      });
+    }
+
+    async function loadDayByIso(isoStr) {
+      const app = document.getElementById('app');
+      const picker = document.getElementById('dayPicker');
+      const dateMeta = parseIsoDate(isoStr);
+
+      if (!dateMeta) {
+        app.innerHTML = `
+          <div class="status-box">
+            <strong>Invalid Date</strong>
+            Please select a valid date from the calendar.
+          </div>
+        `;
+        return;
+      }
+
+      picker.value = dateMeta.iso;
+      currentDayData = null;
+
+      app.innerHTML = `
+        <div class="status-box">
+          Loading prayers for <strong>${dateMeta.label}</strong> from <code>${dateMeta.scriptPath}</code>...
+        </div>
+      `;
+
+      try {
+        const dayData = await injectScript(
+          dateMeta.scriptPath,
+          'PRAYER_DAY'
+        );
+
+        if (Array.isArray(dayData.prayers)) {
+          dayData.prayers.forEach((prayer, index) => {
+            prayer.number = index + 1;
+          });
+        }
+
+        renderDay(dayData, dateMeta);
+
+      } catch (err) {
+        app.innerHTML = `
+          <div class="status-box">
+            <strong>Prayer for ${dateMeta.label} not uploaded yet</strong>
+            Please select another date from the calendar or use the arrow buttons above.
+          </div>
+        `;
+        console.error(err);
+      }
+    }
+
+    function init() {
+      const picker = document.getElementById('dayPicker');
+      const prevBtn = document.getElementById('prevDayBtn');
+      const nextBtn = document.getElementById('nextDayBtn');
+
+      picker.addEventListener('change', (e) => {
+        if (e.target.value) {
+          loadDayByIso(e.target.value);
+        }
+      });
+
+      prevBtn.addEventListener('click', () => {
+        const currentIso = picker.value || DEFAULT_DATE_ISO;
+        loadDayByIso(shiftIsoDate(currentIso, -1));
+      });
+
+      nextBtn.addEventListener('click', () => {
+        const currentIso = picker.value || DEFAULT_DATE_ISO;
+        loadDayByIso(shiftIsoDate(currentIso, 1));
+      });
+
+      loadDayByIso(DEFAULT_DATE_ISO);
+    }
+
+    init();
+  </script>
+
+</body>
+</html>
