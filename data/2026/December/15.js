@@ -81,7 +81,7 @@ window.PRAYER_DAY = {
       ]
     },
     {
-      text: "FATHER, encourage me to be striving for Holiness even when the whole world is against me. Give me thick skins and a rigid heart that cannot be shaken by the rebuke of men in Jesus' Name. Amen.",
+      text: "FATHER, encourage me to keep on striving for Holiness even when the whole world is against me. Give me thick skins and a rigid heart that cannot be shaken by the rebuke and taunt of men in Jesus' Name. Amen.",
       scriptures: [
       ]
     },
