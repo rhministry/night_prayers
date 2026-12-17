@@ -171,11 +171,6 @@ window.PRAYER_DAY = {
     {
       text: "FATHER, by YOUR Grace tonight, I have forgiven {specifically mention the names of all who had offended you and are likely the offend you in the future}. I promise not to hold any grudge with them anymore and I will LOVE them as YOU always LOVE me in Jesus' Name. Amen.",
       scriptures: [
-      ]
-    },
-    {
-      text: "FATHER, repair my life, recover my wasted years and recover my lost talents due to carelessness in Jesus' Name. Amen.",
-      scriptures: [
         {
           reference: "Matthew 6:14-15",
           verse: "For if you forgive men their trespasses, your HEAVENLY FATHER will also forgive you: But if you forgive not men their trespasses, neither will your FATHER forgive your trespasses."
@@ -184,6 +179,11 @@ window.PRAYER_DAY = {
           reference: "Luke.17:3–4",
           verse: "Take heed to yourselves. If your brother sins against you, rebuke him; and if he repents, forgive him. And if he sins against you seven times in a day, and seven times in a day returns to you, saying, \"I repent,' 📌YOU SHALL FORGIVE HIM.”"
         }
+      ]
+    },
+    {
+      text: "FATHER, repair my life, recover my wasted years and recover my lost talents due to carelessness in Jesus' Name. Amen.",
+      scriptures: [
       ]
     },
     {
