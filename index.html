@@ -1160,6 +1160,44 @@
       return formatIsoParts(now.getFullYear(), now.getMonth(), now.getDate());
     }
 
+    function getLatestUploadedDate(maxIso = null) {
+      const validDates = Array.from(AVAILABLE_DATES)
+        .filter((iso) => parseIsoDate(iso))
+        .sort(); // ISO YYYY-MM-DD sorts chronologically
+
+      if (validDates.length === 0) {
+        return null;
+      }
+
+      if (maxIso) {
+        const upToMax = validDates.filter((iso) => iso <= maxIso);
+        if (upToMax.length > 0) {
+          return upToMax[upToMax.length - 1];
+        }
+      }
+
+      return validDates[validDates.length - 1];
+    }
+
+    function resolveInitialDate() {
+      const todayIso = getTodayIso();
+
+      // If today is uploaded, start with today
+      if (AVAILABLE_DATES.has(todayIso)) {
+        return todayIso;
+      }
+
+      // Otherwise, pick the latest uploaded date on or before today
+      const latestUploaded = getLatestUploadedDate(todayIso);
+      if (latestUploaded) {
+        return latestUploaded;
+      }
+
+      // Fallback if no dates are in the manifest yet
+      return getSavedDate() || todayIso;
+    }
+
+
     const DEFAULT_DATE_ISO = getTodayIso();
     const initialParsed = parseIsoDate(DEFAULT_DATE_ISO);
 
@@ -2018,8 +2056,9 @@
       window.addEventListener('scroll', updateScrollBottomVisibility, { passive: true });
       window.addEventListener('resize', updateScrollBottomVisibility, { passive: true });
 
-      const initialDate = getSavedDate() || DEFAULT_DATE_ISO;
+      const initialDate = resolveInitialDate();
       loadDayByIso(initialDate);
+
     }
 
     class WhatsAppCta extends HTMLElement {
