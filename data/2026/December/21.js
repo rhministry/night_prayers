@@ -7,7 +7,7 @@ window.PRAYER_DAY = {
   sourceUrl: "rhministry.github.io/night_prayers/",
   prayers: [
     {
-      text: "FATHER, I thank YOU for creating the world in seven days… and it was “very good😁”. I am grateful LORD. Be glorified above all forevermore in the name of Jesus. Amen 🙏🙇🤲.",
+      text: "FATHER, I thank YOU for creating the world in six days… and it was “very good😁”. I am grateful LORD. Be glorified above all forevermore in the name of Jesus. Amen 🙏🙇🤲.",
       scriptures: [
         {
           reference: "Genesis 1:31",
